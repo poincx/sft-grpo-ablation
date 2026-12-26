@@ -1,0 +1,5 @@
+task: ifeval
+version: 1
+
+user: |-
+  {prompt}

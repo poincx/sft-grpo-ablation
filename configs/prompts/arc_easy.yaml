@@ -1,0 +1,9 @@
+task: arc_easy
+version: 1
+
+user: |-
+  Question: {question}
+
+  {choices}
+
+  Answer with the letter of the correct option only.

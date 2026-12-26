@@ -1,0 +1,9 @@
+task: gsm8k
+version: 1
+
+user: |-
+  Problem: {question}
+
+  Solve the problem step by step. End your response with a final line in the exact format:
+  #### <number>
+  where <number> is a plain number without units, currency symbols, commas, or extra words.
