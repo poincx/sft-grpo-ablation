@@ -1,0 +1,89 @@
+# Data configuration for sft-grpo-ablation (protocol-v1.1)
+# Commit and record the SHA-256 of this file before any training or tuning run.
+
+schema_version: 1
+
+paths:
+  prepared_dir: data/prepared # git-ignored
+  manifests_dir: manifests # committed to git
+
+datasets:
+  sft_train:
+    dataset_id: allenai/tulu-3-sft-mixture
+    revision: "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be"
+    split: train
+    id_rule: { type: column, column: id }
+    leakage_text: { type: user_messages, column: messages } # leakage check only
+    sampling:
+      strategy: seeded_per_source
+      source_column: source
+      num_per_source: 500 # take all if a source has fewer
+      seed: 42
+      source_allowlist: null # null = all sources
+      source_denylist:
+        - ai2-adapt-dev/tulu_hard_coded_repeated_10
+
+  gsm8k_train:
+    dataset_id: openai/gsm8k
+    config: main
+    revision: "740312add88f781978c0658806c59bc2815b9866"
+    split: train
+    id_rule: { type: sha256, column: question } # UTF-8, raw text; fail on duplicate IDs
+    leakage_text: { type: column, column: question }
+    preprocessing:
+      strip_calculator_annotations: { column: answer }
+    expected_num_examples: 7473
+
+  test_gsm8k:
+    dataset_id: openai/gsm8k
+    config: main
+    revision: "740312add88f781978c0658806c59bc2815b9866"
+    split: test
+    id_rule: { type: sha256, column: question }
+    leakage_text: { type: column, column: question }
+    expected_num_examples: 1319
+
+  test_ifeval:
+    dataset_id: google/IFEval
+    revision: "966cd89545d6b6acfd7638bc708b98261ca58e84"
+    split: train
+    id_rule: { type: column, column: key, cast: str }
+    leakage_text: { type: column, column: prompt }
+    expected_num_examples: 541
+
+  test_arc_easy:
+    dataset_id: allenai/ai2_arc
+    config: ARC-Easy
+    revision: "210d026faf9955653af8916fad021475a3f00453"
+    split: test
+    id_rule: { type: column, column: id }
+    leakage_text: { type: column, column: question }
+    expected_num_examples: 2376
+    normalization:
+      remap_option_labels_to_alpha: true # also remap answerKey
+
+gsm8k_split:
+  source: gsm8k_train
+  sort_by_id_before_sampling: true # independent of row order
+  seed: 42
+  rng: numpy.random.default_rng
+  dev: { name: gsm8k_dev, num_samples: 500 }
+  grpo_train: { name: gsm8k_grpo_train, strategy: complement }
+
+leakage_check:
+  train_sets: [sft_train, gsm8k_grpo_train]
+  test_sets: [test_gsm8k, test_ifeval, test_arc_easy]
+  extra_pairs: [[sft_train, gsm8k_dev]] # remove matches from the first set of each pair
+  normalization:
+    unicode_form: NFKC
+    strip: true
+    lowercase: true
+    collapse_whitespace: true
+  action: remove_from_train
+  report_file: manifests/leakage_report.json # includes removed IDs and count
+
+integrity:
+  record_sha256: true
+  fail_on_expected_count_mismatch: true
+  fail_on_duplicate_id: true
+  fail_on_dev_grpo_overlap: true

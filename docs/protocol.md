@@ -1,4 +1,4 @@
-# sft-grpo-ablation Experimental Protocol (v1.0)
+# sft-grpo-ablation Experimental Protocol (v1.1)
 
 The initial version is tagged `protocol-v1.0`; every later revision receives its own tag. This document must be finalized before any training begins to establish that the protocol predates the experimental results. Any subsequent modifications must be documented in the **Change Log** at the end of this document, explicitly stating whether test-set results had been inspected at the time of the modification.
 
@@ -46,17 +46,18 @@ The revision must be verified against the actual locally cached or Hub-downloade
 
 | Purpose         | Source                                                                                      | Description                                                                           |
 | --------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| SFT training    | Fixed subset of `allenai/tulu-3-sft-mixture`                                                | Fix sample IDs and record file SHA-256                                                |
+| SFT training    | Fixed subset of `allenai/tulu-3-sft-mixture`, excluding `ai2-adapt-dev/tulu_hard_coded_repeated_10` | Fail on duplicate IDs; record sample IDs and file SHA-256                            |
 | Development set | 500 questions sampled from `openai/gsm8k` train split                                       | Fixed random-seed split; used exclusively for hyperparameter tuning and sanity checks |
 | GRPO training   | Remaining questions from `openai/gsm8k` train split                                         | Exclude the 500 development questions; save sample IDs and SHA-256                    |
 | Test sets       | `openai/gsm8k` test (1,319), `google/IFEval` (541), `allenai/ai2_arc` ARC-Easy test (2,376) | Evaluated only once, after all configurations have been frozen                        |
 
-- **Pinned data:** Record the Hub revision of every dataset in `configs/data.yaml`. The development split uses seed 42. The SFT subset takes 500 training samples per tulu-3 source (all samples if a source has fewer), using seed 42. `configs/data.yaml` is committed before any training.
+- **Pinned data:** Record the Hub revision of every dataset in `configs/data.yaml`. The development split uses seed 42. The SFT subset excludes the `ai2-adapt-dev/tulu_hard_coded_repeated_10` source and takes 500 training samples per remaining tulu-3 source (all samples if a source has fewer), using seed 42. SFT sampling must fail on any duplicate `id`. `configs/data.yaml` is committed before any training.
 
 ### Data Leakage Prevention
 
 - All hyperparameter tuning, debugging, and configuration decisions must rely exclusively on training curves and the development set.
 - Before training begins, perform normalized exact-match duplicate checks between the SFT/GRPO training sets and all test sets. For normalization, apply Unicode NFKC normalization, strip leading and trailing whitespace, lowercase the text, and replace each run of one or more whitespace characters with a single ASCII space before comparing strings.
+- Perform the same normalized exact-match duplicate check between `sft_train` and `gsm8k_dev`, because SFT hyperparameters are selected on `gsm8k_dev`. Any matches must be removed from `sft_train` (never from `gsm8k_dev`) and recorded with their IDs and count.
 - **Any detected duplicates must be removed directly from the training sets.** Record the number of removed samples and their IDs.
 
 ---
@@ -267,4 +268,5 @@ The following pre-registered hypotheses are stated before inspecting any results
 
 | Date       | Version | Description of Changes                                                | Test-Set Results Inspected? |
 | ---------- | ------- | --------------------------------------------------------------------- | --------------------------- |
-| 2026-12-26 | v1.0    | Initial protocol finalized (corresponding to Git tag `protocol-v1.0`) | No                          |     |
+| 2026-12-26 | v1.0    | Initial protocol finalized (corresponding to Git tag `protocol-v1.0`) | No                          |
+| 2026-12-30 | v1.1    | Excluded `ai2-adapt-dev/tulu_hard_coded_repeated_10` from SFT sampling: its 24 unique records are Tülu/Ai2 identity, greeting and other canned responses, inappropriate for a Qwen3 base model and unrelated to the evaluation tasks. It contains all duplicated IDs found in the pinned revision.<br>SFT sampling now fails on any duplicate ID.<br>Added a leakage check between `sft_train` and `gsm8k_dev` (normalized exact match; matches are removed from `sft_train`), because SFT hyperparameters are selected on `gsm8k_dev`.<br><br>Decided before any training; no test results inspected. | No |
