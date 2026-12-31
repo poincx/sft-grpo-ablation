@@ -1,0 +1,13 @@
+{
+  "config": "main",
+  "data_file": "gsm8k_grpo_train.jsonl",
+  "data_sha256": "dc063f94a48c918f869999f09d102a51cee4dd2419227f5cd4ffd35e6857b615",
+  "dataset_id": "openai/gsm8k",
+  "ids_file": "gsm8k_grpo_train.ids.json",
+  "ids_sha256": "45551314b377171e4ea287e2aae209b0adb4a3ffaaaa321a996790f79556368e",
+  "name": "gsm8k_grpo_train",
+  "num_records": 6973,
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "schema_version": 1,
+  "split": "train"
+}

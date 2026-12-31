@@ -1,0 +1,13 @@
+{
+  "config": "ARC-Easy",
+  "data_file": "test_arc_easy.jsonl",
+  "data_sha256": "f3ecd5cfe1616d70c8b0c56dc13c7bc4210337dbeff8b15e3e0d1d1e075e471d",
+  "dataset_id": "allenai/ai2_arc",
+  "ids_file": "test_arc_easy.ids.json",
+  "ids_sha256": "a11461254564ac0385fe2b8e637294e18dbee187cca72de77f11dfb64fabc698",
+  "name": "test_arc_easy",
+  "num_records": 2376,
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "schema_version": 1,
+  "split": "test"
+}

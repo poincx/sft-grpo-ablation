@@ -1,0 +1,12 @@
+{
+  "data_file": "test_ifeval.jsonl",
+  "data_sha256": "d0b0747ea14fd1113054dacc6aff9779f77c6e28f557012c01e0f8439b3e7d5a",
+  "dataset_id": "google/IFEval",
+  "ids_file": "test_ifeval.ids.json",
+  "ids_sha256": "fc0c731b1b31928f191211ad8ee498499424f220812f2b3e446392747f5deaa0",
+  "name": "test_ifeval",
+  "num_records": 541,
+  "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+  "schema_version": 1,
+  "split": "train"
+}

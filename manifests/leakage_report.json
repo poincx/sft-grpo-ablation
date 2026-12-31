@@ -1,0 +1,156 @@
+{
+  "action": "remove_from_train",
+  "normalization": {
+    "collapse_whitespace": true,
+    "lowercase": true,
+    "strip": true,
+    "unicode_form": "NFKC"
+  },
+  "schema_version": 1,
+  "test_sets": [
+    "test_gsm8k",
+    "test_ifeval",
+    "test_arc_easy"
+  ],
+  "total_removed": 10,
+  "train_sets": {
+    "gsm8k_grpo_train": {
+      "compared_sets": [
+        "test_gsm8k",
+        "test_ifeval",
+        "test_arc_easy"
+      ],
+      "matches": [],
+      "num_after": 6973,
+      "num_before": 6973,
+      "num_removed": 0,
+      "removed_count_by_test_set": {
+        "test_arc_easy": 0,
+        "test_gsm8k": 0,
+        "test_ifeval": 0
+      },
+      "removed_ids": []
+    },
+    "sft_train": {
+      "compared_sets": [
+        "test_gsm8k",
+        "test_ifeval",
+        "test_arc_easy",
+        "gsm8k_dev"
+      ],
+      "matches": [
+        {
+          "matched_test_records": [
+            {
+              "test_id": "c37298cea5d486988cdab35ef3f47b5e37d2a9f49773fd42541884be7c0b1122",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/numinamath_tir_math_decontaminated_52996"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "846636eb72ff3e55f96c1a3b6524a59bb438619ef62f21eb3ad1214b8697dc8f",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/numinamath_tir_math_decontaminated_61059"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "660a35ced5e6625a582cae0d40ab4d05fd7a432b095861747f927efc116ca8d4",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_11968"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "edcafed7be1da538175c6ba7bdaa143510db65626b4c6ac354d4657e9b07417f",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_15323"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "f3f9a5cacfb3734510487f54563e02802b148d0638c3b7dc92e492da8b94efb0",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_1936"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "e9f0a40d44c4798564bc9853b57b83146dc3376da56657d98f87e0ca29077b40",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_20496"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "6e5249f9417d11a230e2101daccb3275dbd19bd8704dfc34bc88aac02b017762",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_28217"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "7cfd032d5fb6bd7fef82dffbcf42e6d23e15b5b9192d7262ffe45dc124473094",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_2914"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "12e635327c99ead61ad7c18cb15e6effad0dfc6d3c2b310d1840d5aaccc37577",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_3802"
+        },
+        {
+          "matched_test_records": [
+            {
+              "test_id": "f6bcf679f3018443d3a1be80716882a0a8869ddafc995f954036b9be39256396",
+              "test_set": "gsm8k_dev"
+            }
+          ],
+          "train_id": "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_45944"
+        }
+      ],
+      "num_after": 8990,
+      "num_before": 9000,
+      "num_removed": 10,
+      "removed_count_by_test_set": {
+        "gsm8k_dev": 10,
+        "test_arc_easy": 0,
+        "test_gsm8k": 0,
+        "test_ifeval": 0
+      },
+      "removed_ids": [
+        "ai2-adapt-dev/numinamath_tir_math_decontaminated_52996",
+        "ai2-adapt-dev/numinamath_tir_math_decontaminated_61059",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_11968",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_15323",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_1936",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_20496",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_28217",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_2914",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_3802",
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_45944"
+      ]
+    }
+  }
+}

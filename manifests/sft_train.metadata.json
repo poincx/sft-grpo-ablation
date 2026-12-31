@@ -1,0 +1,12 @@
+{
+  "data_file": "sft_train.jsonl",
+  "data_sha256": "1bf09b37712247b7fd5b1611950019eb2dea7bc79cb74336a9a1fd8aac42abd6",
+  "dataset_id": "allenai/tulu-3-sft-mixture",
+  "ids_file": "sft_train.ids.json",
+  "ids_sha256": "9d0cd3a52e1e06a3a7ff731c4803b04214068d25a27418d7cadde6dbe685bcec",
+  "name": "sft_train",
+  "num_records": 8990,
+  "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+  "schema_version": 1,
+  "split": "train"
+}

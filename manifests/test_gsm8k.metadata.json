@@ -1,0 +1,13 @@
+{
+  "config": "main",
+  "data_file": "test_gsm8k.jsonl",
+  "data_sha256": "b459cbe68aa3fdb411d2633a2a8c2db2fbb8d120a0f6213889d5655481bb38d6",
+  "dataset_id": "openai/gsm8k",
+  "ids_file": "test_gsm8k.ids.json",
+  "ids_sha256": "4adb2d866602e3eb0a8163993fdfe72b7da3ae1d7412cd26d1ffcf1dd0b6ef91",
+  "name": "test_gsm8k",
+  "num_records": 1319,
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "schema_version": 1,
+  "split": "test"
+}

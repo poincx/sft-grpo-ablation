@@ -1,0 +1,289 @@
+{
+  "config_file": "configs/data.yaml",
+  "config_sha256": "f1f3ebfa34ede739bbce6079dfedb87ba3ad5c2dfa7f70ee2f0157c5e9a79591",
+  "leakage_report_file": "manifests/leakage_report.json",
+  "leakage_report_sha256": "a1a239e9ce251c9719a7da4232e48b93cde76586a124efc9c6dd7dc9e7da8154",
+  "schema_version": 1,
+  "sft_filter_stats": {
+    "by_source": {
+      "ai2-adapt-dev/coconot_converted": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": {
+        "empty_reply": 0,
+        "scanned": 509,
+        "selected": 500,
+        "too_long": 9
+      },
+      "ai2-adapt-dev/flan_v2_converted": {
+        "empty_reply": 0,
+        "scanned": 504,
+        "selected": 500,
+        "too_long": 4
+      },
+      "ai2-adapt-dev/no_robots_converted": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "ai2-adapt-dev/numinamath_tir_math_decontaminated": {
+        "empty_reply": 0,
+        "scanned": 505,
+        "selected": 500,
+        "too_long": 5
+      },
+      "ai2-adapt-dev/oasst1_converted": {
+        "empty_reply": 0,
+        "scanned": 503,
+        "selected": 500,
+        "too_long": 3
+      },
+      "ai2-adapt-dev/personahub_code_v2_34999": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": {
+        "empty_reply": 0,
+        "scanned": 505,
+        "selected": 500,
+        "too_long": 5
+      },
+      "ai2-adapt-dev/personahub_math_v5_regen_149960": {
+        "empty_reply": 0,
+        "scanned": 528,
+        "selected": 500,
+        "too_long": 28
+      },
+      "ai2-adapt-dev/tulu_v3.9_aya_100k": {
+        "empty_reply": 0,
+        "scanned": 519,
+        "selected": 500,
+        "too_long": 19
+      },
+      "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "ai2-adapt-dev/tulu_v3.9_sciriff_10k": {
+        "empty_reply": 0,
+        "scanned": 603,
+        "selected": 500,
+        "too_long": 103
+      },
+      "ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k": {
+        "empty_reply": 5,
+        "scanned": 506,
+        "selected": 500,
+        "too_long": 1
+      },
+      "ai2-adapt-dev/tulu_v3.9_table_gpt_5k": {
+        "empty_reply": 0,
+        "scanned": 574,
+        "selected": 500,
+        "too_long": 74
+      },
+      "ai2-adapt-dev/tulu_v3.9_wildchat_100k": {
+        "empty_reply": 0,
+        "scanned": 678,
+        "selected": 500,
+        "too_long": 178
+      },
+      "ai2-adapt-dev/tulu_v3.9_wildjailbreak_decontaminated_50k": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      },
+      "allenai/tulu-3-sft-personas-math-grade": {
+        "empty_reply": 0,
+        "scanned": 500,
+        "selected": 500,
+        "too_long": 0
+      }
+    },
+    "empty_reply": 5,
+    "full_dataset": {
+      "by_source": {
+        "ai2-adapt-dev/coconot_converted": {
+          "empty_reply": 0,
+          "num_records": 10983
+        },
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": {
+          "empty_reply": 0,
+          "num_records": 107276
+        },
+        "ai2-adapt-dev/flan_v2_converted": {
+          "empty_reply": 0,
+          "num_records": 89982
+        },
+        "ai2-adapt-dev/no_robots_converted": {
+          "empty_reply": 0,
+          "num_records": 9500
+        },
+        "ai2-adapt-dev/numinamath_tir_math_decontaminated": {
+          "empty_reply": 0,
+          "num_records": 64312
+        },
+        "ai2-adapt-dev/oasst1_converted": {
+          "empty_reply": 0,
+          "num_records": 7131
+        },
+        "ai2-adapt-dev/personahub_code_v2_34999": {
+          "empty_reply": 0,
+          "num_records": 34999
+        },
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": {
+          "empty_reply": 0,
+          "num_records": 29980
+        },
+        "ai2-adapt-dev/personahub_math_v5_regen_149960": {
+          "empty_reply": 0,
+          "num_records": 149960
+        },
+        "ai2-adapt-dev/tulu_v3.9_aya_100k": {
+          "empty_reply": 0,
+          "num_records": 100000
+        },
+        "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k": {
+          "empty_reply": 0,
+          "num_records": 50000
+        },
+        "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": {
+          "empty_reply": 0,
+          "num_records": 20000
+        },
+        "ai2-adapt-dev/tulu_v3.9_sciriff_10k": {
+          "empty_reply": 0,
+          "num_records": 10000
+        },
+        "ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k": {
+          "empty_reply": 716,
+          "num_records": 50000
+        },
+        "ai2-adapt-dev/tulu_v3.9_table_gpt_5k": {
+          "empty_reply": 0,
+          "num_records": 5000
+        },
+        "ai2-adapt-dev/tulu_v3.9_wildchat_100k": {
+          "empty_reply": 0,
+          "num_records": 100000
+        },
+        "ai2-adapt-dev/tulu_v3.9_wildjailbreak_decontaminated_50k": {
+          "empty_reply": 0,
+          "num_records": 50000
+        },
+        "allenai/tulu-3-sft-personas-math-grade": {
+          "empty_reply": 0,
+          "num_records": 49980
+        }
+      },
+      "empty_reply": 716,
+      "num_records": 939103
+    },
+    "num_per_source": 500,
+    "scanned": 9434,
+    "seed": 42,
+    "selected": 9000,
+    "too_long": 429
+  },
+  "sft_length_filter": {
+    "chat_template_file": "configs/templates/chatml.jinja",
+    "chat_template_sha256": "15913d0260a13817f6ff6f0e9450f3f06301cc4aa1c89e2d0a7ce7d3c2633079",
+    "max_seq_len": 2048,
+    "tokenizer_name": "Qwen/Qwen3-0.6B-Base",
+    "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+  },
+  "splits": {
+    "gsm8k_dev": {
+      "config": "main",
+      "data_file": "gsm8k_dev.jsonl",
+      "data_sha256": "a19eb107f22bd23cbc1a763d52e2464965de2775b274601070d9d1af1700a5e6",
+      "dataset_id": "openai/gsm8k",
+      "ids_file": "gsm8k_dev.ids.json",
+      "ids_sha256": "ede3c0cdc1d254e8e68e21793631e5928928b08d5dcd5fe7ee3b251b562e2f51",
+      "name": "gsm8k_dev",
+      "num_records": 500,
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "schema_version": 1,
+      "split": "train"
+    },
+    "gsm8k_grpo_train": {
+      "config": "main",
+      "data_file": "gsm8k_grpo_train.jsonl",
+      "data_sha256": "dc063f94a48c918f869999f09d102a51cee4dd2419227f5cd4ffd35e6857b615",
+      "dataset_id": "openai/gsm8k",
+      "ids_file": "gsm8k_grpo_train.ids.json",
+      "ids_sha256": "45551314b377171e4ea287e2aae209b0adb4a3ffaaaa321a996790f79556368e",
+      "name": "gsm8k_grpo_train",
+      "num_records": 6973,
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "schema_version": 1,
+      "split": "train"
+    },
+    "sft_train": {
+      "data_file": "sft_train.jsonl",
+      "data_sha256": "1bf09b37712247b7fd5b1611950019eb2dea7bc79cb74336a9a1fd8aac42abd6",
+      "dataset_id": "allenai/tulu-3-sft-mixture",
+      "ids_file": "sft_train.ids.json",
+      "ids_sha256": "9d0cd3a52e1e06a3a7ff731c4803b04214068d25a27418d7cadde6dbe685bcec",
+      "name": "sft_train",
+      "num_records": 8990,
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "schema_version": 1,
+      "split": "train"
+    },
+    "test_arc_easy": {
+      "config": "ARC-Easy",
+      "data_file": "test_arc_easy.jsonl",
+      "data_sha256": "f3ecd5cfe1616d70c8b0c56dc13c7bc4210337dbeff8b15e3e0d1d1e075e471d",
+      "dataset_id": "allenai/ai2_arc",
+      "ids_file": "test_arc_easy.ids.json",
+      "ids_sha256": "a11461254564ac0385fe2b8e637294e18dbee187cca72de77f11dfb64fabc698",
+      "name": "test_arc_easy",
+      "num_records": 2376,
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "schema_version": 1,
+      "split": "test"
+    },
+    "test_gsm8k": {
+      "config": "main",
+      "data_file": "test_gsm8k.jsonl",
+      "data_sha256": "b459cbe68aa3fdb411d2633a2a8c2db2fbb8d120a0f6213889d5655481bb38d6",
+      "dataset_id": "openai/gsm8k",
+      "ids_file": "test_gsm8k.ids.json",
+      "ids_sha256": "4adb2d866602e3eb0a8163993fdfe72b7da3ae1d7412cd26d1ffcf1dd0b6ef91",
+      "name": "test_gsm8k",
+      "num_records": 1319,
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "schema_version": 1,
+      "split": "test"
+    },
+    "test_ifeval": {
+      "data_file": "test_ifeval.jsonl",
+      "data_sha256": "d0b0747ea14fd1113054dacc6aff9779f77c6e28f557012c01e0f8439b3e7d5a",
+      "dataset_id": "google/IFEval",
+      "ids_file": "test_ifeval.ids.json",
+      "ids_sha256": "fc0c731b1b31928f191211ad8ee498499424f220812f2b3e446392747f5deaa0",
+      "name": "test_ifeval",
+      "num_records": 541,
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "schema_version": 1,
+      "split": "train"
+    }
+  },
+  "total_leakage_removed": 10
+}
