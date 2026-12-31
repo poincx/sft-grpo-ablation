@@ -22,6 +22,15 @@ datasets:
       source_allowlist: null # null = all sources
       source_denylist:
         - ai2-adapt-dev/tulu_hard_coded_repeated_10
+    tokenizer:
+      name: Qwen/Qwen3-0.6B-Base
+      revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+    chat_template: configs/templates/chatml.jinja
+    max_seq_len: 2048
+    expected_num_examples: 9000
+    expected_num_sources: 18
+    filters:
+      drop_empty_final_assistant: true # Rules must be explicitly declared in the config only.
 
   gsm8k_train:
     dataset_id: openai/gsm8k

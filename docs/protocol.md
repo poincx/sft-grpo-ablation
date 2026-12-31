@@ -1,4 +1,4 @@
-# sft-grpo-ablation Experimental Protocol (v1.1)
+# sft-grpo-ablation Experimental Protocol (v1.2)
 
 The initial version is tagged `protocol-v1.0`; every later revision receives its own tag. This document must be finalized before any training begins to establish that the protocol predates the experimental results. Any subsequent modifications must be documented in the **Change Log** at the end of this document, explicitly stating whether test-set results had been inspected at the time of the modification.
 
@@ -44,14 +44,16 @@ The revision must be verified against the actual locally cached or Hub-downloade
 
 ## 3. Data and Splits
 
-| Purpose         | Source                                                                                      | Description                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| SFT training    | Fixed subset of `allenai/tulu-3-sft-mixture`, excluding `ai2-adapt-dev/tulu_hard_coded_repeated_10` | Fail on duplicate IDs; record sample IDs and file SHA-256                            |
-| Development set | 500 questions sampled from `openai/gsm8k` train split                                       | Fixed random-seed split; used exclusively for hyperparameter tuning and sanity checks |
-| GRPO training   | Remaining questions from `openai/gsm8k` train split                                         | Exclude the 500 development questions; save sample IDs and SHA-256                    |
-| Test sets       | `openai/gsm8k` test (1,319), `google/IFEval` (541), `allenai/ai2_arc` ARC-Easy test (2,376) | Evaluated only once, after all configurations have been frozen                        |
+| Purpose         | Source                                                                                              | Description                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| SFT training    | Fixed subset of `allenai/tulu-3-sft-mixture`, excluding `ai2-adapt-dev/tulu_hard_coded_repeated_10` | Discard empty assistant replies and samples over 2,048 ChatML tokens; fail on duplicate IDs; record sample IDs and file SHA-256 |
+| Development set | 500 questions sampled from `openai/gsm8k` train split                                               | Fixed random-seed split; used exclusively for hyperparameter tuning and sanity checks                                           |
+| GRPO training   | Remaining questions from `openai/gsm8k` train split                                                 | Exclude the 500 development questions; save sample IDs and SHA-256                                                              |
+| Test sets       | `openai/gsm8k` test (1,319), `google/IFEval` (541), `allenai/ai2_arc` ARC-Easy test (2,376)         | Evaluated only once, after all configurations have been frozen                                                                  |
 
 - **Pinned data:** Record the Hub revision of every dataset in `configs/data.yaml`. The development split uses seed 42. The SFT subset excludes the `ai2-adapt-dev/tulu_hard_coded_repeated_10` source and takes 500 training samples per remaining tulu-3 source (all samples if a source has fewer), using seed 42. SFT sampling must fail on any duplicate `id`. `configs/data.yaml` is committed before any training.
+
+- **SFT filtering rules:** After excluding the denylisted source and checking duplicate IDs, each candidate record must pass two filters before it can be sampled: (1) its last message must have role `assistant` with non-empty content; (2) after rendering with `configs/templates/chatml.jinja` and tokenizing with the pinned `Qwen/Qwen3-0.6B-Base` tokenizer, its token length must not exceed 2,048. Overlong records are discarded whole, never truncated. For each source, records are ordered by ID and inspected in a seed-42 permutation; discarded records are replaced from the same source until 500 valid records are selected or the source is exhausted. Sampling must select 9,000 records from 18 sources before leakage removal; the final `sft_train` split contains 8,990 records after the 10 `gsm8k_dev` matches are removed.
 
 ### Data Leakage Prevention
 
@@ -64,7 +66,7 @@ The revision must be verified against the actual locally cached or Hub-downloade
 
 ## 4. Templates, Prompts, and Stop Tokens
 
-- **Chat template:** All four models must use the same ChatML template file (`configs/templates/chatml.jinja`). No thinking content should be inserted. Record its SHA-256.
+- **Chat template:** All four models must use the same ChatML template file (`configs/templates/chatml.jinja`). No thinking content should be inserted. Record its SHA-256. SFT candidates are rendered with this template before applying the 2,048-token limit in §3.
 
 - **Task prompts:** The exact prompt texts for all three tasks are stored in version-controlled files under `configs/prompts/`. Record the SHA-256 of each file and freeze them before execution (subject to the format compliance gate in §6.1).
   - GSM8K: `configs/prompts/gsm8k.yaml`. The response is required to end with `#### <number>`.
@@ -262,11 +264,16 @@ The following pre-registered hypotheses are stated before inspecting any results
 
 - **Format learning in the interaction effect:** M0 and M1 may differ in initial `####` compliance, so Δ4 may partly reflect differences in learning the output format rather than in reasoning.
 
+- **Length filtering excludes long examples:** SFT candidates exceeding the 2,048-token ChatML limit are discarded whole, so long conversations and documents are not represented in SFT training.
+
+- **Possible dev-set contamination in SFT data:** Exact-match checking removed 10 SFT samples overlapping `gsm8k_dev` (8 of them from `tulu_v3.9_open_math_2_gsm8k_50k`). Paraphrased variants may remain, so dev-set scores for SFT models may be optimistically biased, which may also affect SFT hyperparameter selection.
+
 ---
 
 ## Change Log
 
-| Date       | Version | Description of Changes                                                | Test-Set Results Inspected? |
-| ---------- | ------- | --------------------------------------------------------------------- | --------------------------- |
-| 2026-12-26 | v1.0    | Initial protocol finalized (corresponding to Git tag `protocol-v1.0`) | No                          |
-| 2026-12-30 | v1.1    | Excluded `ai2-adapt-dev/tulu_hard_coded_repeated_10` from SFT sampling: its 24 unique records are Tülu/Ai2 identity, greeting and other canned responses, inappropriate for a Qwen3 base model and unrelated to the evaluation tasks. It contains all duplicated IDs found in the pinned revision.<br>SFT sampling now fails on any duplicate ID.<br>Added a leakage check between `sft_train` and `gsm8k_dev` (normalized exact match; matches are removed from `sft_train`), because SFT hyperparameters are selected on `gsm8k_dev`.<br><br>Decided before any training; no test results inspected. | No |
+| Date       | Version | Description of Changes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Test-Set Results Inspected? |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| 2026-12-26 | v1.0    | Initial protocol finalized (corresponding to Git tag `protocol-v1.0`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | No                          |
+| 2026-12-30 | v1.1    | Excluded `ai2-adapt-dev/tulu_hard_coded_repeated_10` from SFT sampling: its 24 unique records are Tülu/Ai2 identity, greeting and other canned responses, inappropriate for a Qwen3 base model and unrelated to the evaluation tasks. It contains all duplicated IDs found in the pinned revision.<br>SFT sampling now fails on any duplicate ID.<br>Added a leakage check between `sft_train` and `gsm8k_dev` (normalized exact match; matches are removed from `sft_train`), because SFT hyperparameters are selected on `gsm8k_dev`.<br><br>Decided before any training; no test results inspected.                                                                                                                                                                                                                         | No                          |
+| 2026-12-31 | v1.2    | Added two SFT candidate filters applied during sampling: (1) discard records whose final assistant reply is empty or whitespace-only; (2) discard records exceeding 2,048 tokens after rendering with `configs/templates/chatml.jinja` and tokenizing with the pinned `Qwen/Qwen3-0.6B-Base` tokenizer. Structurally invalid records raise an error. Each source is scanned in a seeded random order until 500 valid records are collected or the source is exhausted; overlong records are discarded whole, never truncated. Rejection counts by source and reason are recorded in `manifests/data_manifest.json`.<br>Added known limitations: long conversations and documents are excluded, and paraphrased overlap between SFT data and `gsm8k_dev` may remain.<br>Decided before any training; no test results inspected. | No                          |
