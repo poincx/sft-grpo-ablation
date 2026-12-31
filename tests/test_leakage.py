@@ -7,7 +7,11 @@ from sft_grpo_ablation.data.leakage import (
 )
 
 
-def _config(*, extra_pairs: list[list[str]] | None = None) -> dict:
+def _config(
+    *,
+    extra_pairs: list[list[str]] | None = None,
+    audit_sets: list[str] | None = None,
+) -> dict:
     return {
         "datasets": {
             "sft_train": {
@@ -25,6 +29,7 @@ def _config(*, extra_pairs: list[list[str]] | None = None) -> dict:
             "train_sets": ["sft_train", "gsm8k_grpo_train"],
             "test_sets": ["test_gsm8k"],
             "extra_pairs": extra_pairs if extra_pairs is not None else [],
+            "audit_sets": audit_sets if audit_sets is not None else [],
             "normalization": {
                 "unicode_form": "NFKC",
                 "strip": True,
@@ -229,4 +234,105 @@ def test_invalid_extra_pairs_raises(extra_pairs: object) -> None:
     }
 
     with pytest.raises((TypeError, ValueError), match="extra_pairs"):
+        check_and_remove_leakage(splits, config)
+
+
+def test_audit_set_matches_against_test_sets_are_reported_without_removal() -> None:
+    config = _config(audit_sets=["gsm8k_dev"])
+    splits = {
+        "sft_train": [],
+        "gsm8k_grpo_train": [],
+        "gsm8k_dev": [
+            _question_record("dev-hit", "  WHAT is 2 + 2? "),
+            _question_record("dev-keep", "Unique dev question"),
+        ],
+        "test_gsm8k": [
+            _question_record("test-1", "What is 2 + 2?"),
+            _question_record("test-2", "Another test question"),
+        ],
+    }
+
+    cleaned, report = check_and_remove_leakage(splits, config)
+
+    assert cleaned["gsm8k_dev"] == splits["gsm8k_dev"]
+    assert report["total_removed"] == 0
+    assert report["audit_sets"]["gsm8k_dev"] == {
+        "action": "report_only",
+        "compared_sets": ["test_gsm8k"],
+        "num_records": 2,
+        "num_matches": 1,
+        "matched_ids": ["dev-hit"],
+        "matched_count_by_test_set": {"test_gsm8k": 1},
+        "matches": [
+            {
+                "record_id": "dev-hit",
+                "matched_test_records": [
+                    {"test_set": "test_gsm8k", "test_id": "test-1"}
+                ],
+            }
+        ],
+    }
+
+
+def test_audit_set_with_no_matches_is_recorded() -> None:
+    config = _config(audit_sets=["gsm8k_dev"])
+    splits = {
+        "sft_train": [],
+        "gsm8k_grpo_train": [],
+        "gsm8k_dev": [_question_record("dev-1", "Unique dev question")],
+        "test_gsm8k": [_question_record("test-1", "Test question")],
+    }
+
+    cleaned, report = check_and_remove_leakage(splits, config)
+
+    assert cleaned["gsm8k_dev"] == splits["gsm8k_dev"]
+    audit = report["audit_sets"]["gsm8k_dev"]
+    assert audit["num_records"] == 1
+    assert audit["num_matches"] == 0
+    assert audit["matched_ids"] == []
+    assert audit["matches"] == []
+
+
+def test_missing_audit_split_raises() -> None:
+    config = _config(audit_sets=["gsm8k_dev"])
+    splits = {
+        "sft_train": [],
+        "gsm8k_grpo_train": [],
+        "test_gsm8k": [],
+    }
+
+    with pytest.raises(KeyError, match="Missing audit split"):
+        check_and_remove_leakage(splits, config)
+
+
+@pytest.mark.parametrize(
+    "audit_sets",
+    ["gsm8k_dev", [1], [""], ["gsm8k_dev", "gsm8k_dev"]],
+)
+def test_invalid_audit_sets_raises(audit_sets: object) -> None:
+    config = _config()
+    config["leakage_check"]["audit_sets"] = audit_sets
+    splits = {
+        "sft_train": [],
+        "gsm8k_grpo_train": [],
+        "test_gsm8k": [],
+    }
+
+    with pytest.raises((TypeError, ValueError), match="audit_sets"):
+        check_and_remove_leakage(splits, config)
+
+
+@pytest.mark.parametrize(
+    "bad_names",
+    [["sft_train"], ["test_gsm8k"]],
+)
+def test_audit_set_cannot_overlap_train_or_test_sets(bad_names: list[str]) -> None:
+    config = _config(audit_sets=bad_names)
+    splits = {
+        "sft_train": [],
+        "gsm8k_grpo_train": [],
+        "test_gsm8k": [],
+    }
+
+    with pytest.raises(ValueError, match="audit_sets"):
         check_and_remove_leakage(splits, config)

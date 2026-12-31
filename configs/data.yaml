@@ -1,4 +1,4 @@
-# Data configuration for sft-grpo-ablation (protocol-v1.1)
+# Data configuration for sft-grpo-ablation (see docs/protocol.md)
 # Commit and record the SHA-256 of this file before any training or tuning run.
 
 schema_version: 1
@@ -83,6 +83,7 @@ leakage_check:
   train_sets: [sft_train, gsm8k_grpo_train]
   test_sets: [test_gsm8k, test_ifeval, test_arc_easy]
   extra_pairs: [[sft_train, gsm8k_dev]] # remove matches from the first set of each pair
+  audit_sets: [gsm8k_dev] # check against test_sets and report matches; never modified
   normalization:
     unicode_form: NFKC
     strip: true
