@@ -1,7 +1,7 @@
 [project]
 name = "sft-grpo-ablation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reproducible 2x2 ablation study of SFT and GRPO post-training"
 readme = "README.md"
 authors = [
     { name = "poincx", email = "150346125+poincx@users.noreply.github.com" }
@@ -23,9 +23,6 @@ explicit = true  # 强制要求只有明确指定的包才从这里下载
 
 [tool.uv.sources]
 torch = { index = "pytorch-cuda" }
-
-[project.scripts]
-sft-grpo-ablation = "sft_grpo_ablation:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
