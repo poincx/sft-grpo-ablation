@@ -6,9 +6,12 @@ readme = "README.md"
 authors = [
     { name = "poincx", email = "150346125+poincx@users.noreply.github.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14, <3.15"
 dependencies = [
     "accelerate>=1.16.0",
+    "datasets>=5.2.0",
+    "numpy>=2.6.0",
+    "pyyaml>=6.0.5",
     "torch>=2.16.0",
     "transformers>=5.27.1",
 ]
