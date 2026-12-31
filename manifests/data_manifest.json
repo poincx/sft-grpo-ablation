@@ -1,8 +1,8 @@
 {
   "config_file": "configs/data.yaml",
-  "config_sha256": "f1f3ebfa34ede739bbce6079dfedb87ba3ad5c2dfa7f70ee2f0157c5e9a79591",
+  "config_sha256": "e95de9f6bf06837e3c5fb97fe9cda60b815d3b4953bafb055f5e0b0f91177ea9",
   "leakage_report_file": "manifests/leakage_report.json",
-  "leakage_report_sha256": "a1a239e9ce251c9719a7da4232e48b93cde76586a124efc9c6dd7dc9e7da8154",
+  "leakage_report_sha256": "71dde413a8dc1d972e20da3312ef71777e999cd7b077c290909a48018399c44b",
   "schema_version": 1,
   "sft_filter_stats": {
     "by_source": {
@@ -202,7 +202,7 @@
   },
   "sft_length_filter": {
     "chat_template_file": "configs/templates/chatml.jinja",
-    "chat_template_sha256": "15913d0260a13817f6ff6f0e9450f3f06301cc4aa1c89e2d0a7ce7d3c2633079",
+    "chat_template_sha256": "d152d01a5d9b07905d310cb56f82af89190fbe68c527179826a79f4085330cc0",
     "max_seq_len": 2048,
     "tokenizer_name": "Qwen/Qwen3-0.6B-Base",
     "tokenizer_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"

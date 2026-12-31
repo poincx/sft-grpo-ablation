@@ -1,5 +1,24 @@
 {
   "action": "remove_from_train",
+  "audit_sets": {
+    "gsm8k_dev": {
+      "action": "report_only",
+      "compared_sets": [
+        "test_gsm8k",
+        "test_ifeval",
+        "test_arc_easy"
+      ],
+      "matched_count_by_test_set": {
+        "test_arc_easy": 0,
+        "test_gsm8k": 0,
+        "test_ifeval": 0
+      },
+      "matched_ids": [],
+      "matches": [],
+      "num_matches": 0,
+      "num_records": 500
+    }
+  },
   "normalization": {
     "collapse_whitespace": true,
     "lowercase": true,
