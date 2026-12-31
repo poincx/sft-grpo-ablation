@@ -1,6 +1,9 @@
 {%- for message in messages -%}
     {%- if message['role'] == 'assistant' -%}
-        {{- '<|im_start|>assistant\n' + message['content'] + '<|endoftext|>' -}}
+        {{- '<|im_start|>assistant\n' -}}
+        {%- generation -%}
+        {{- message['content'] + '<|endoftext|>' -}}
+        {%- endgeneration -%}
         {%- if not loop.last -%}{{- '\n' -}}{%- endif -%}
     {%- else -%}
         {{- '<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>\n' -}}

@@ -14,6 +14,10 @@ from sft_grpo_ablation.data.eval_sets import prepare_eval_sets
 from sft_grpo_ablation.data.gsm8k import prepare_gsm8k
 from sft_grpo_ablation.data.leakage import check_and_remove_leakage
 from sft_grpo_ablation.data.sft import prepare_sft, resolve_chat_template_path
+from sft_grpo_ablation.data.special_tokens import (
+    check_no_special_tokens,
+    load_special_tokens,
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +41,19 @@ def run_prepare_data(config_path: Path, repo_root: Path) -> dict[str, Any]:
     splits.update(prepare_eval_sets(config))
 
     cleaned_splits, leakage_report = check_and_remove_leakage(splits, config)
+
+    gsm8k_split_cfg = config["gsm8k_split"]
+    special_tokens = load_special_tokens(config["datasets"]["sft_train"]["tokenizer"])
+    for split_name in (
+        "sft_train",
+        gsm8k_split_cfg["dev"]["name"],
+        gsm8k_split_cfg["grpo_train"]["name"],
+    ):
+        check_no_special_tokens(
+            cleaned_splits[split_name],
+            split_name=split_name,
+            tokens=special_tokens,
+        )
 
     report_path = repo_root / config["leakage_check"]["report_file"]
     leakage_report_sha256 = write_json(report_path, leakage_report)
